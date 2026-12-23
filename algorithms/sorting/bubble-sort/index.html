@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Sort</title>
+    <link rel="stylesheet" href="../../../assets/css/total-sum.css">
+    <link rel="stylesheet" href="../../../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <style>
+        #targetInput{
+            width: 100px;
+        }
+        #h2{
+            margin-top: 20px;
+            color: #007bff;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .array-box.swap {
+            border: 2px solid #dc2626;
+            box-shadow: 0 0 18px rgba(220, 38, 38, 0.6);
+        }
+        .bar-item.settled .array-box {
+            background-color: #28a745;
+            color: #fff;
+        }
+        .bar-item {
+            transition: transform 0.35s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .bar-item.swap-move {
+            z-index: 5;
+        }
+        .array-box.noswap {
+            border-color: #16a34a;
+            box-shadow: 0 0 12px rgba(22, 163, 74, 0.45);
+        }
+    </style>   
+</head>   
+<body>
+  <header class="navbar">
+        <div class="logo">
+            <img src="../../../assets/images/icons/icon.jpg" alt="Logo" style="width: 50px; height: 50px; margin-right: 10px;">
+            <h1><a href="../../../index.html" style="text-decoration: none; color: inherit; font-size: 20px;">Data Structure</a></h1>
+        </div>
+        <nav class="nav-links">
+            <a href="../../../index.html">Home</a>
+            <a href="../../../about.html">About</a>
+            <a href="../../../service.html">Service</a>
+            <a href="../../../contact.html">Contact</a>
+        </nav>
+        <div class="right">
+            <button class="theme-btn" id="themeBtn" aria-label="Change theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <a href="#" class="login">Login</a>      
+            <div class="menu">
+                <i class="fas fa-bars"></i>
+                <div class="mobile-links">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../../about.html">About</a>
+                    <a href="../../../service.html">Service</a>
+                    <a href="../../../contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="search">
+        <input type="text" placeholder="Search..." id="searchInput">
+        <button id="searchButton">Search</button>
+    </div>
+    <header class="algorithm-header">
+        <div class="algorithm-header-content">
+            <i class="fas fa-code"></i>
+            <h1>Bubble Sort Algorithm</h1>
+        </div>
+    </header>
+      <div class="container">   
+        <div class="input-row">
+            <input type="text" id="arrayInput" placeholder="Enter unsorted array: 64, 34, 25, 12, 22, 11, 90">
+            <!-- <input type="text" id="targetInput" placeholder="Enter target"> -->
+            <button id="startBtn">Start</button>
+        </div>
+        <div class="array-container bar-visualization" id="arrayContainer"></div>
+        <h2 id="h2">Target: <span id="target">0</span></h2>
+        <p id="message">Click Start to begin.</p>
+        <hr>    
+    </div>
+<div class="algorithm-container">
+  <div class="code-section">
+    <div class="code-box">
+      <h2>Code:-</h2>
+      <pre><code class="language-cpp">
+        #include < iostream >
+        using namespace std;
+        int main() {
+            int arr[] = {64, 34, 25, 12, 22, 11, 90};
+            int n = 7;
+            for (int i = 0; i < n-1; i++) {
+                for (int j = 0; j < n-i-1; j++) {
+                    if (arr[j] > arr[j+1]) {
+                        int temp = arr[j];
+                        arr[j] = arr[j+1];
+                        arr[j+1] = temp;
+                    }
+                }
+            }
+            for (int i = 0; i < n; i++) {
+                cout << arr[i] << " ";
+            }
+            return 0;
+        }
+    </code></pre>
+    </div>
+    <div class="output-box">
+      <h2>Output:-</h2>
+      <pre><code>11 12 22 25 34 64 90</code></pre>
+    </div>
+  </div>
+  <div class="description-section">
+    <h2>Description</h2>
+    <p>
+      This algorithm sorts an array by repeatedly stepping through the list,
+      comparing adjacent elements and swapping them if they are in the wrong order.
+      The process is repeated until the array is sorted.
+    </p>
+    <div class="time-space">
+    <h2>Time and Space Complexity</h2>
+    <p>
+      Time Complexity: O(n²)
+      <br>
+      Best Case: O(n)
+      <br>
+      Average Case: O(n²)
+      <br>
+      Worst Case: O(n²)
+      <br>
+      Space Complexity: O(1)
+    </p>
+  </div>
+  </div>
+</div>
+    <script src="script.js"></script>
+    <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

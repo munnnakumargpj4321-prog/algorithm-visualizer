@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse Linked List</title>
+    <link rel="stylesheet" href="../../../assets/css/total-sum.css">
+    <link rel="stylesheet" href="../../../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <style>
+        #arrayContainer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 30px 0;
+            min-height: 140px;
+        }
+        .ll-node {
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #2563eb;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+            animation: boxAppear 0.5s ease both;
+        }
+        .ll-data {
+            padding: 12px 18px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            background: #2563eb;
+            text-align: center;
+        }
+        .ll-next {
+            padding: 8px 12px;
+            font-size: 12px;
+            color: #555;
+            background: #f1f5f9;
+            text-align: center;
+            min-width: 90px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .ll-next.linked {
+            background: #dcfce7;
+            color: #16a34a;
+            font-weight: bold;
+        }
+        .ll-arrow {
+            font-size: 24px;
+            color: #2563eb;
+            font-weight: bold;
+            animation: boxAppear 0.4s ease both;
+        }
+        .ll-node.head .ll-data {
+            background: #7c3aed;
+        }
+        .ll-node.active {
+            border-color: #f59e0b;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+            transform: translateY(-3px) scale(1.2);
+            transition: all 0.3s ease;
+        }
+          .ll-node.active .ll-data {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        .ll-node.curr {
+            border-color: #f59e0b;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+            transform: translateY(-3px) scale(1.2);
+        }
+        .ll-node.curr .ll-data {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        .ll-node.prevp {
+            border-color: #16a34a;
+            box-shadow: 0 0 10px rgba(22, 163, 74, 0.4);
+        }
+        .ll-node.nextp {
+            border-color: #7c3aed;
+            box-shadow: 0 0 10px rgba(124, 58, 237, 0.4);
+        }
+    </style>
+</head>
+<body>
+  <header class="navbar">
+        <div class="logo">
+            <img src="../../../assets/images/icons/icon.jpg" alt="Logo" style="width: 50px; height: 50px; margin-right: 10px;">
+            <h1><a href="../../../index.html" style="text-decoration: none; color: inherit; font-size: 20px;">Data Structure</a></h1>
+        </div>
+        <nav class="nav-links">
+            <a href="../../../index.html">Home</a>
+            <a href="../../../about.html">About</a>
+            <a href="../../../service.html">Service</a>
+            <a href="../../../contact.html">Contact</a>
+        </nav>
+        <div class="right">
+            <button class="theme-btn" id="themeBtn" aria-label="Change theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <a href="#" class="login">Login</a>
+            <div class="menu">
+                <i class="fas fa-bars"></i>
+                <div class="mobile-links">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../../about.html">About</a>
+                    <a href="../../../service.html">Service</a>
+                    <a href="../../../contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="search">
+        <input type="text" placeholder="Search..." id="searchInput">
+        <button id="searchButton">Search</button>
+    </div>
+    <header class="algorithm-header">
+        <div class="algorithm-header-content">
+            <i class="fas fa-code"></i>
+            <h1>Reverse Linked List</h1>
+        </div>
+    </header>
+    <div class="container">
+        <div class="input-row">
+            <input type="text" id="arrayInput" placeholder="enter linked list elements separated by commas">
+            <button id="startBtn">Start</button>
+        </div>        
+        <div id="arrayContainer"></div>
+        <p id="message">Click Start to begin.</p>
+        <hr>
+    </div>
+<div class="algorithm-container">
+  <div class="code-section">
+    <div class="code-box">
+      <h2>Code:-</h2>
+      <pre><code class="language-cpp">
+        #include < iostream >
+        using namespace std;
+        class Node {
+            public:
+            int data;
+            Node* next;
+            Node(int data) {
+                this->data = data;
+                this->next = NULL;
+            }
+        };
+        class LinkedList {
+            public:
+            Node* head;
+            LinkedList() {
+                head = NULL;
+            }
+            void insert(int data) {
+                Node* temp = new Node(data);
+                if (head == NULL) {
+                    head = temp;
+                }
+                else {
+                    Node* current = head;
+                    while (current->next != NULL) {
+                        current = current->next;
+                    }
+                    current->next = temp;
+                }
+            }
+            void reverse() {
+                Node* prev = NULL;
+                Node* current = head;
+                Node* next = NULL;
+                while (current != NULL) {
+                    next = current->next;
+                    current->next = prev;
+                    prev = current;
+                    current = next;
+                }
+                head = prev;
+            }
+            void display() {
+                Node* current = head;
+                while (current != NULL) {
+                    cout << current->data << " -> ";
+                    current = current->next;
+                }
+                cout << "NULL" << endl;
+            }
+        };
+        int main() {
+        LinkedList list;
+        list.insert(10);
+        list.insert(20);
+        list.insert(30);
+        list.insert(40);
+        list.insert(50);
+        list.reverse();
+        list.display();
+        return 0;
+        }
+    </code></pre>
+    </div>
+    <div class="output-box">
+      <h2>Output:-</h2>
+      <pre><code>50 -> 40 -> 30 -> 20 -> 10</code></pre>
+    </div>
+  </div>
+  <div class="description-section">
+    <h2>Description</h2>
+    <p>
+      This algorithm creates a linked list by traversing each element using a loop.
+      Each element is added to the linked list, and the final linked list is displayed.
+    </p>
+    <div class="time-space">
+    <h2>Time and Space Complexity</h2>
+    <p>
+      Time Complexity: O(n)
+      <br>
+      Best Case: O(n)
+      <br>
+      Average Case: O(n)
+      <br>
+      Worst Case: O(n)
+      <br>
+      Space Complexity: O(1)
+    </p>
+  </div>
+  </div>
+</div>
+    <script src="script.js"></script>
+    <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

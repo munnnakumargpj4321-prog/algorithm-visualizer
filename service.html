@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - AlgoTrace</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            <img src="./assets/images/icons/icon.jpg" alt="Logo">
+            <h1><a href="index.html" style="text-decoration: none; color: inherit; font-size: 20px;">AlgoTrace</a></h1>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="service.html">Service</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="right">
+            <button class="theme-btn" id="themeBtn" aria-label="Change theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <a href="#" class="login">Login</a>
+
+            <div class="menu">
+                <i class="fas fa-bars"></i>
+                <div class="mobile-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="service.html">Service</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+
+    </header>
+    <div class="search">
+        <input type="text" placeholder="Search..." id="searchInput">
+        <button id="searchButton">Search</button>
+    </div>
+
+    <main class="page-wrap">
+        <h1 class="page-title">What We Provide</h1>
+        <p class="page-subtitle">Interactive algorithm visualizations to make learning Data Structures & Algorithms easy.</p>
+
+        <section class="page-section">
+            <h2>Learn Algorithms Visually</h2>
+            <p>
+                AlgoTrace helps you learn algorithms through interactive visualizations. Instead of
+                staring at code, you enter your own input and watch the algorithm execute step by
+                step — elements highlighted, pointers moving, and results explained as they happen.
+            </p>
+        </section>
+
+        <section class="page-section">
+            <h2>Our Services</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Algorithm Visualization</h3>
+                    <p>See algorithms represented visually — arrays, bars, nodes, and pointers brought to life.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-shoe-prints"></i>
+                    <h3>Step-by-Step Execution</h3>
+                    <p>Follow exactly how an algorithm works at each step, from start to finish.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-child"></i>
+                    <h3>Beginner-Friendly Learning</h3>
+                    <p>Complex concepts explained in simple, easy-to-understand language.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-hand-pointer"></i>
+                    <h3>Interactive Learning</h3>
+                    <p>Experiment with your own inputs and watch how behavior changes instantly.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-database"></i>
+                    <h3>Data Structures Learning</h3>
+                    <p>Explore how arrays and linked lists store, link, insert, delete, and search data.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <h3>Problem-Solving Skills</h3>
+                    <p>Build logical thinking and algorithmic understanding that transfers to real coding interviews.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <h2>Algorithm Directory</h2>
+            <p style="margin-bottom:20px;">Click any algorithm to open its interactive visualization.</p>
+
+            <div class="algo-category">
+                <h3>Arrays</h3>
+                <a class="algo-row" href="algorithms/arrays/total-sum/">
+                    <div>
+                        <div class="algo-name">Sum of Array Elements</div>
+                        <div class="algo-desc">Traverse the array and add all elements to get the total sum.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/arrays/find-maximum/">
+                    <div>
+                        <div class="algo-name">Find Maximum Element</div>
+                        <div class="algo-desc">Scan the array to find the largest element.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/arrays/find-minimum/">
+                    <div>
+                        <div class="algo-name">Find Minimum Element</div>
+                        <div class="algo-desc">Scan the array to find the smallest element.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/arrays/even-sum/">
+                    <div>
+                        <div class="algo-name">Sum of Even Numbers</div>
+                        <div class="algo-desc">Add only the even elements of the array.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/arrays/odd-sum/">
+                    <div>
+                        <div class="algo-name">Sum of Odd Numbers</div>
+                        <div class="algo-desc">Add only the odd elements of the array.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/arrays/reverse-array/">
+                    <div>
+                        <div class="algo-name">Reverse Array</div>
+                        <div class="algo-desc">Reverse the order of elements using two pointers.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/arrays/add-element/">
+                    <div>
+                        <div class="algo-name">Add Element</div>
+                        <div class="algo-desc">Insert a new element at a given index, shifting others right.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/arrays/delect-element/">
+                    <div>
+                        <div class="algo-name">Delete Element</div>
+                        <div class="algo-desc">Remove an element at a given index, shifting others left.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+            </div>
+
+            <div class="algo-category">
+                <h3>Searching</h3>
+                <a class="algo-row" href="algorithms/searching/linear-search/">
+                    <div>
+                        <div class="algo-name">Linear Search</div>
+                        <div class="algo-desc">Check each element one by one until the target is found.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/searching/binary-search/">
+                    <div>
+                        <div class="algo-name">Binary Search</div>
+                        <div class="algo-desc">Find a target in a sorted array by repeatedly halving the search range.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+            </div>
+
+            <div class="algo-category">
+                <h3>Mathematics</h3>
+                <a class="algo-row" href="algorithms/mathematics/fibonachi/">
+                    <div>
+                        <div class="algo-name">Fibonacci</div>
+                        <div class="algo-desc">Generate the Fibonacci sequence where each term is the sum of the previous two.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+            </div>
+
+            <div class="algo-category">
+                <h3>Strings</h3>
+                <a class="algo-row" href="algorithms/strings/Palindrome/">
+                    <div>
+                        <div class="algo-name">Palindrome</div>
+                        <div class="algo-desc">Check if a string reads the same forwards and backwards.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/strings/vowel_conssonenet/">
+                    <div>
+                        <div class="algo-name">Vowel & Consonant Counter</div>
+                        <div class="algo-desc">Count vowels and consonants in a string.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+            </div>
+
+            <div class="algo-category">
+                <h3>Linked Lists</h3>
+                <a class="algo-row" href="algorithms/linked-lists/createlist/">
+                    <div>
+                        <div class="algo-name">Create Linked List</div>
+                        <div class="algo-desc">Build a linked list node by node and watch pointers connect.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/linked-lists/insert/">
+                    <div>
+                        <div class="algo-name">Insert in Linked List</div>
+                        <div class="algo-desc">Insert a new node at the beginning, end, or any position.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/linked-lists/delete/">
+                    <div>
+                        <div class="algo-name">Delete in Linked List</div>
+                        <div class="algo-desc">Delete the first, last, or node at a given position.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/linked-lists/reverse/">
+                    <div>
+                        <div class="algo-name">Reverse Linked List</div>
+                        <div class="algo-desc">Reverse the list by flipping each node's next pointer.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/linked-lists/searching/">
+                    <div>
+                        <div class="algo-name">Search in Linked List</div>
+                        <div class="algo-desc">Traverse the list to find a target value.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+            </div>
+            <div class="algo-category">
+                <h3>Stack Algorithms</h3>
+                <a class="algo-row" href="algorithms/stack/push/">
+                    <div>
+                        <div class="algo-name">Push in Stack</div>
+                        <div class="algo-desc">Add an element to the top of the stack.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/stack/pop/">
+                    <div>
+                        <div class="algo-name">Pop in Stack</div>
+                        <div class="algo-desc">Remove the top element from the stack.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/stack/empty-full/">
+                    <div>
+                        <div class="algo-name">Empty Full in Stack</div>
+                        <div class="algo-desc">Check if the stack is empty or full.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/stack/top/">
+                    <div>
+                        <div class="algo-name">Top in Stack</div>
+                        <div class="algo-desc">Get the top element of the stack.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>  
+                <a class="algo-row" href="algorithms/stack/stack-from-array/">
+                    <div>
+                        <div class="algo-name">Stack from Array</div>
+                        <div class="algo-desc">Implement a stack using an array.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+                <a class="algo-row" href="algorithms/stack/stack-from-linklist/">
+                    <div>
+                        <div class="algo-name">Stack from Linklist</div>
+                        <div class="algo-desc">Implement a stack using a linked list.</div>
+                    </div>
+                    <span class="algo-arrow">→</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="cta-box">
+            <h2>Start Learning Now</h2>
+            <p>Pick an algorithm, enter your own input, and watch it execute — one step at a time.</p>
+            <a class="cta-btn" href="index.html">Explore Algorithms</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+
+        <p>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="service.html">Service</a>
+            <a href="contact.html">Contact</a>
+        </p>
+        <p style="margin-top:8px; font-size:12px;">&copy; 2026 AlgoTrace. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

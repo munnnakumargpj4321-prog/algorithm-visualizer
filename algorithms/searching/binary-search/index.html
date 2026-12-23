@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Search</title>
+    <link rel="stylesheet" href="../../../assets/css/total-sum.css">
+    <link rel="stylesheet" href="../../../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+      <style>
+        #targetInput{
+            width: 45px;
+        }
+        #h2{
+            margin-top: 20px;
+            color: #007bff;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .SME{
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        .SME span{
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .SME p{
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+      .SME p:nth-child(1) span {
+            color: green;
+        }
+        .SME p:nth-child(2) span {
+            color: rgb(205, 133, 0);
+        }
+        .SME p:nth-child(3) span {
+            color: red;
+        }
+        #target{
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style> 
+</head>
+<body>
+  <header class="navbar">  
+        <div class="logo">
+            <img src="../../../assets/images/icons/icon.jpg" alt="Logo" style="width: 50px; height: 50px; margin-right: 10px;">
+            <h1><a href="../../../index.html" style="text-decoration: none; color: inherit; font-size: 20px;">Data Structure</a></h1>
+        </div>
+        <nav class="nav-links">
+            <a href="../../../index.html">Home</a>
+            <a href="../../../about.html">About</a>
+            <a href="../../../service.html">Service</a>
+            <a href="../../../contact.html">Contact</a>
+        </nav>
+        <div class="right">
+            <button class="theme-btn" id="themeBtn" aria-label="Change theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <a href="#" class="login">Login</a>      
+            <div class="menu">
+                <i class="fas fa-bars"></i>
+                <div class="mobile-links">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../../about.html">About</a>
+                    <a href="../../../service.html">Service</a>   
+                    <a href="../../../contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="search">
+        <input type="text" placeholder="Search..." id="searchInput">
+        <button id="searchButton">Search</button>
+    </div>
+    <header class="algorithm-header">
+        <div class="algorithm-header-content">
+            <i class="fas fa-code"></i>  
+            <h1>Binary Search</h1>
+        </div>
+    </header>
+    <div class="container">
+        <div class="input-row">
+            <input type="text" id="arrayInput" placeholder="Enter array: 10, 20, 30, 40">
+            <input type="text" id="targetInput" placeholder="Enter target">
+        </div>
+        <button id="startBtn">Start</button>
+        <div class="SME">
+            <p>Start: <span id="startIndex">0</span></p>    
+            <p>Mid: <span id="midIndex">0</span></p>
+            <p>End: <span id="endIndex">0</span></p>
+        </div>
+        <div class="array-container bar-visualization" id="arrayContainer"></div>
+        <h2>Target: <span id="target">0</span></h2>
+        <p id="message">Click Start to begin.</p>
+        <hr>
+    </div>
+<div class="algorithm-container">
+  <div class="code-section">
+    <div class="code-box">
+      <h2>Code:-</h2>
+      <pre><code class="language-cpp">
+        #include < iostream >
+        using namespace std;
+        int main() {
+        int arr[] = {10, 20, 30, 40, 50};
+        int n = 5;
+        int target = 30;
+        int i=0;
+        while(i < n){
+            int mid = (i + n) / 2;
+            if(arr[mid] == target){
+                cout << "index: " << mid;
+                break;
+            }
+            else if(arr[mid] < target){
+                i = mid + 1;
+            }
+            else{
+                n = mid - 1;
+            }
+        }
+        cout << "index: " << target;
+        return 0;
+        }
+    </code></pre>
+    </div>
+    <div class="output-box">
+      <h2>Output:-</h2>
+      <pre><code> index: 2</code></pre>
+    </div>
+  </div>
+  <div class="description-section">
+    <h2>Description</h2>
+    <p>
+      This algorithm finds the index of a target element
+      in a sorted array by repeatedly dividing the search interval in half.
+      Each comparison eliminates half of the remaining elements, and the
+      index is displayed.
+    </p>
+    <div class="time-space">
+    <h2>Time and Space Complexity</h2>
+    <p>
+      Time Complexity: O(log n)
+      <br>
+      Best Case: O(1)
+      <br>
+      Average Case: O(log n)
+      <br>
+      Worst Case: O(log n)
+      <br>
+      Space Complexity: O(1)
+    </p>
+  </div>
+  </div>
+</div>
+    <script src="script.js"></script>
+    <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

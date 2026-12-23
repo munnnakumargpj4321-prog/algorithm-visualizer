@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - AlgoTrace</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            <img src="./assets/images/icons/icon.jpg" alt="Logo">
+            <h1><a href="index.html" style="text-decoration: none; color: inherit; font-size: 20px;">AlgoTrace</a></h1>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="service.html">Service</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="right">
+            <button class="theme-btn" id="themeBtn" aria-label="Change theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <a href="#" class="login">Login</a>
+
+            <div class="menu">
+                <i class="fas fa-bars"></i>
+                <div class="mobile-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="service.html">Service</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+
+    </header>
+    <div class="search">
+        <input type="text" placeholder="Search..." id="searchInput">
+        <button id="searchButton">Search</button>
+    </div>
+
+    <main class="page-wrap">
+        <h1 class="page-title">Get in Touch</h1>
+        <p class="page-subtitle">Have feedback, suggestions, questions, or found a bug? We'd love to hear from you.</p>
+
+        <div class="contact-grid">
+
+            <div>
+                <div class="contact-info-card">
+                    <h3><i class="fas fa-envelope"></i> Email</h3>
+                    <a href="mailto:your-email@example.com">your-email@example.com</a>
+                    <p style="font-size:12px; color:#999;">Replace with your real email address.</p>
+                </div>
+
+                <div class="contact-info-card" style="margin-top:20px;">
+                    <h3><i class="fas fa-user"></i> Developer</h3>
+                    <p>AlgoTrace is built and maintained by a Computer Science & Engineering student passionate about making algorithms easy to learn.</p>
+                </div>
+
+                <div class="contact-info-card" style="margin-top:20px;">
+                    <h3><i class="fas fa-circle-question"></i> FAQ</h3>
+                    <p><strong>Is AlgoTrace free?</strong><br>Yes — all visualizations are free to use.</p>
+                    <p><strong>Can I suggest a new algorithm?</strong><br>Absolutely! Use the form or email us.</p>
+                    <p><strong>Found a bug?</strong><br>Let us know which algorithm and what input you used.</p>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contactForm" novalidate>
+                <h3 style="font-size:18px; color:#2563eb; margin-bottom:18px;">Send us a Message</h3>
+
+                <div class="form-group" id="group-name">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Your name" required>
+                    <span class="form-error">Please enter your name.</span>
+                </div>
+
+                <div class="form-group" id="group-email">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    <span class="form-error">Please enter a valid email address.</span>
+                </div>
+
+                <div class="form-group" id="group-subject">
+                    <label for="subject">Subject *</label>
+                    <input type="text" id="subject" name="subject" placeholder="e.g. Bug report, suggestion, question" required>
+                    <span class="form-error">Please enter a subject.</span>
+                </div>
+
+                <div class="form-group" id="group-message">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                    <span class="form-error">Please enter a message.</span>
+                </div>
+
+                <button type="submit" class="cta-btn" style="border:none; cursor:pointer; font-family:inherit;">Submit Message</button>
+
+                <div id="formFeedback"></div>
+
+                <p class="form-note">
+                    Note: this site has no backend yet. The form validates your input and is ready to
+                    connect to a form service (e.g. Formspree, EmailJS) or your own backend — just set
+                    the form's <code>action</code> URL or wire it up in JavaScript.
+                </p>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+
+        <p>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="service.html">Service</a>
+            <a href="contact.html">Contact</a>
+        </p>
+        <p style="margin-top:8px; font-size:12px;">&copy; 2026 AlgoTrace. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+
+        const form = document.getElementById('contactForm');
+        const feedback = document.getElementById('formFeedback');
+
+        function setInvalid(groupId, invalid) {
+            document.getElementById(groupId).classList.toggle('invalid', invalid);
+            return !invalid;
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            feedback.className = '';
+            feedback.style.display = 'none';
+
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            const valid =
+                setInvalid('group-name', name === '') &
+                setInvalid('group-email', email === '' || !emailOk) &
+                setInvalid('group-subject', subject === '') &
+                setInvalid('group-message', message === '');
+
+            if (!valid) {
+                feedback.textContent = 'Please fix the highlighted fields and try again.';
+                feedback.className = 'error';
+                return;
+            }
+
+            feedback.textContent =
+                'Message validated successfully! Connect a backend or form service to actually send it.';
+            feedback.className = 'success';
+        });
+</script>
+</body>
+
+</html>

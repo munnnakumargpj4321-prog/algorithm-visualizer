@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Linked List</title>
+    <link rel="stylesheet" href="../../../assets/css/total-sum.css">
+    <link rel="stylesheet" href="../../../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <style>
+        #arrayContainer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 30px 0;
+            min-height: 140px;
+        }
+        .ll-node {
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #1e3a8a;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.15);
+            animation: boxAppear 0.5s ease both;
+        }
+        .ll-data {
+            padding: 12px 18px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            text-align: center;
+        }
+        .ll-next {
+            padding: 8px 12px;
+            font-size: 12px;
+            color: #475569;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            min-width: 90px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .ll-next.linked {
+            background: #dcfce7;
+            color: #15803d;
+            font-weight: bold;
+        }
+        .ll-arrow {
+            font-size: 24px;
+            color: #1d4ed8;
+            font-weight: bold;
+            animation: boxAppear 0.4s ease both;
+        }
+        .ll-node.head {
+            border-color: #6d28d9;
+        }
+        .ll-node.head .ll-data {
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+        }
+        .ll-node.deleting {
+            border-color: #dc3545;
+            background: linear-gradient(135deg, #fecaca, #fca5a5);
+            transition: all 0.3s ease;
+        }
+        .ll-node.active {
+            border-color: #f59e0b;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+            transform: translateY(-3px) scale(1.2);
+            transition: all 0.3s ease;
+        }
+        .ll-node.active .ll-data {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+    </style>
+</head>
+<body>
+  <header class="navbar">
+        <div class="logo">
+            <img src="../../../assets/images/icons/icon.jpg" alt="Logo" style="width: 50px; height: 50px; margin-right: 10px;">
+            <h1><a href="../../../index.html" style="text-decoration: none; color: inherit; font-size: 20px;">Data Structure</a></h1>
+        </div>
+        <nav class="nav-links">
+            <a href="../../../index.html">Home</a>
+            <a href="../../../about.html">About</a>
+            <a href="../../../service.html">Service</a>
+            <a href="../../../contact.html">Contact</a>
+        </nav>
+        <div class="right">
+            <button class="theme-btn" id="themeBtn" aria-label="Change theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <a href="#" class="login">Login</a>
+            <div class="menu">
+                <i class="fas fa-bars"></i>
+                <div class="mobile-links">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../../about.html">About</a>
+                    <a href="../../../service.html">Service</a>
+                    <a href="../../../contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="search">
+        <input type="text" placeholder="Search..." id="searchInput">
+        <button id="searchButton">Search</button>
+    </div>
+    <header class="algorithm-header">
+        <div class="algorithm-header-content">
+            <i class="fas fa-code"></i>
+            <h1>Delete Linked List</h1>
+        </div>
+    </header>
+    <div class="container">
+        <div class="input-row">
+            <input type="text" id="arrayInput" placeholder="enter linked list elements separated by commas">
+            <input type="number" id="positionInput" placeholder="enter position">
+            <button id="startBtn">Start</button>
+        </div>        
+        <div class="button-row" style="display: flex;">
+            <button id="startDelete">Start Delete</button>
+            <button id="lastNode">Delete Last Node</button>
+            <button id="deleteNodeAtPosition">Delete Node at Position</button>
+        </div>
+        <div id="arrayContainer"></div>
+        <p id="message">Click Start to begin.</p>
+        <hr>
+    </div>
+<div class="algorithm-container">
+  <div class="code-section">
+    <div class="code-box">
+      <h2>Code:-</h2>
+      <pre><code class="language-cpp">
+        #include < iostream >
+        using namespace std;
+        class Node {
+            public:
+            int data;
+            Node* next;
+            Node(int data) {
+                this->data = data;
+                this->next = NULL;
+            }
+        };
+        class LinkedList {
+            public:
+            Node* head;
+            LinkedList() {
+                head = NULL;
+            }
+            void insertAtEnd(int data) {
+                Node* newNode = new Node(data);
+                if (head == NULL) {
+                    head = newNode;
+                    return;
+                }
+                Node* current = head;
+                while (current->next != NULL) {
+                    current = current->next;
+                }
+                current->next = newNode;
+            }
+            void firstNode() {
+                if (head == NULL) {
+                    return;
+                }
+                head = head->next;
+            }
+            void deleteLastNode() {
+                if (head == NULL) {
+                    return;
+                }
+                if (head->next == NULL) {
+                    delete head;
+                    head = NULL;
+                    return;
+                }
+                Node* current = head;
+                while (current->next->next != NULL) {
+                    current = current->next;
+                }
+                delete current->next;
+                current->next = NULL;
+            }
+            void deleteNodeAtPosition(int position) {
+                if (head == NULL) {
+                    return;
+                }
+                if (position == 0) {
+                    head = head->next;
+                    return;
+                }
+                Node* current = head;
+                for (int i = 0; i < position - 1; i++) {
+                    current = current->next;
+                }
+                Node* temp = current->next;
+                current->next = current->next->next;
+                delete temp;
+            }
+            void display() {
+                Node* current = head;
+                while (current != NULL) {
+                    cout << current->data << " -> ";
+                    current = current->next;
+                }
+                cout << "NULL" << endl;
+            }
+        };
+        int main() {
+            LinkedList list;
+            list.insertAtEnd(10);
+            list.insertAtEnd(20);
+            list.insertAtEnd(30);
+            list.insertAtEnd(40);
+            list.insertAtEnd(50);
+            list.deleteNodeAtPosition(2);
+            list.display();
+            list.deleteFirstNode();
+            list.display();
+        return 0;
+        }
+    </code></pre>
+    </div>
+    <div class="output-box">
+      <h2>Output:-</h2>
+      <pre><code>10 -> 20 -> 40 -> 50
+20 -> 40 -> 50</code></pre>
+    </div>
+  </div>
+  <div class="description-section">
+    <h2>Description</h2>
+    <p>
+      This algorithm creates a linked list by traversing each element using a loop.
+      Each element is added to the linked list, and the final linked list is displayed.
+      Then, the first node is deleted and the linked list is displayed again.
+      Finally, the node at position 2 is deleted and the linked list is displayed again.
+    </p>
+    <div class="time-space">
+    <h2>Time and Space Complexity</h2>
+    <p>
+      Time Complexity: O(n)
+      <br>
+      Best Case: O(n)
+      <br>
+      Average Case: O(n)
+      <br>
+      Worst Case: O(n)
+      <br>
+      Space Complexity: O(1)
+    </p>
+  </div>
+  </div>
+</div>
+    <script src="script.js"></script>
+    <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

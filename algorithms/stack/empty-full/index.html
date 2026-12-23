@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empty Full Stack</title>
+    <link rel="stylesheet" href="../../../assets/css/total-sum.css">
+    <link rel="stylesheet" href="../../../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <style>
+        #arrayContainer {
+            display: flex;
+            flex-direction: column-reverse; 
+            align-items: center;
+            gap: 6px;
+            margin: 76px auto 30px;
+            width: 200px;
+            min-height: 340px;
+            padding: 16px 16px 22px;
+            position: relative;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            border-left: 12px solid #a8b8cc;
+            border-right: 12px solid #5b6b80;
+            border-bottom: 14px solid #3f4c60;
+            border-radius: 0 0 18px 18px;
+            box-shadow:
+                inset 16px 0 20px -10px rgba(0, 0, 0, 0.55),
+                inset -16px 0 20px -10px rgba(0, 0, 0, 0.55),
+                inset 0 -16px 22px -8px rgba(0, 0, 0, 0.5),
+                0 18px 36px rgba(0, 0, 0, 0.3);
+        }
+        #arrayContainer::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: -14px;
+            right: -14px;
+            height: 15px;
+            background: linear-gradient(180deg, #dbe4ee 0%, #a8b8cc 45%, #7c8ea5 100%);
+            border-radius: 8px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35);
+        }
+        .stack-status {
+            position: absolute;
+            top: -62px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            padding: 5px 18px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            z-index: 2;
+            transition: background 0.3s ease;
+            background: #64748b;
+        }
+        .stack-status.empty {
+            background: #dc2626;
+        }
+        .stack-status.full {
+            background: #16a34a;
+        }
+        .stack-status.partial {
+            background: #2563eb;
+        }
+        .stack-item {
+            width: 100%;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #1e293b;
+            background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 55%, #94a3b8 100%);
+            border: 1px solid #64748b;
+            border-radius: 7px;
+            box-shadow:
+                inset 0 2px 4px rgba(255, 255, 255, 0.8),
+                inset 0 -4px 6px rgba(0, 0, 0, 0.15),
+                0 4px 8px rgba(0, 0, 0, 0.3);
+            animation: pushIn 0.9s cubic-bezier(0.5, 0, 0.3, 1.15) both;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        @keyframes pushIn {
+            0% {
+                transform: translateY(-280%) scale(0.65);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            70% {
+                transform: translateY(4%) scale(1.04, 0.9);
+            }
+            84% {
+                transform: translateY(-2%) scale(0.98, 1.03);
+            }
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+        .stack-item.top {
+            border-color: #f59e0b;
+            box-shadow:
+                inset 0 2px 4px rgba(255, 255, 255, 0.8),
+                0 0 0 2px rgba(245, 158, 11, 0.6),
+                0 0 18px rgba(245, 158, 11, 0.45),
+                0 8px 16px rgba(0, 0, 0, 0.3);
+            transform: translateY(-4px);
+        }
+        @keyframes bucketShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        #arrayContainer.shake {
+            animation: bucketShake 0.45s ease;
+        }
+    </style>
+</head>
+<body>
+  <header class="navbar">
+        <div class="logo">
+            <img src="../../../assets/images/icons/icon.jpg" alt="Logo" style="width: 50px; height: 50px; margin-right: 10px;">
+            <h1><a href="../../../index.html" style="text-decoration: none; color: inherit; font-size: 20px;">Data Structure</a></h1>
+        </div>
+        <nav class="nav-links">
+            <a href="../../../index.html">Home</a>
+            <a href="../../../about.html">About</a>
+            <a href="../../../service.html">Service</a>
+            <a href="../../../contact.html">Contact</a>
+        </nav>
+        <div class="right">
+            <button class="theme-btn" id="themeBtn" aria-label="Change theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <a href="#" class="login">Login</a>
+            <div class="menu">
+                <i class="fas fa-bars"></i>
+                <div class="mobile-links">
+                    <a href="../../../index.html">Home</a>
+                    <a href="../../../about.html">About</a>
+                    <a href="../../../service.html">Service</a>
+                    <a href="../../../contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="search">
+        <input type="text" placeholder="Search..." id="searchInput">
+        <button id="searchButton">Search</button>
+    </div>
+    <header class="algorithm-header">
+        <div class="algorithm-header-content">
+            <i class="fas fa-code"></i>
+            <h1>Empty Full Stack</h1>
+        </div>
+    </header>
+    <div class="container">
+        <div class="input-row">
+            <input type="text" id="arrayInput" placeholder="enter stack elements separated by commas">
+            <input type="number" id="positionInput" placeholder="enter capacity">
+            <button id="startBtn">Start</button>
+        </div>        
+        <div class="button-row" style="display: flex;">
+            <button id="pushBtn">push</button>
+            <button id="emptyBtn">Empty</button>
+            <button id="fullBtn">Full</button>
+        </div>
+        <div id="arrayContainer">
+            <div class="stack-status" id="stackStatus">--</div>
+        </div>
+        <p id="message">Click Start to begin.</p>
+        <hr>
+    </div>
+<div class="algorithm-container">
+  <div class="code-section">
+    <div class="code-box">
+      <h2>Code:-</h2>
+      <pre><code class="language-cpp">
+        #include < iostream >
+        #include < stack >
+        using namespace std;
+        struct Stack {
+            int arr[100];
+            int top;
+        };
+        int main() {
+           Stack st;
+           st.top = -1;
+           for(int i=0;i< 100;i++){
+               st.top++;
+               st.arr[st.top] = i;
+           }
+           cout << "stack elements: ";
+           for(int i=0;i<=st.top;i++){
+               cout << st.arr[i] << " ";
+           }
+           cout << endl;
+           if(st.top == 99){
+               cout << "stack is full" << endl;
+           }
+           if(st.top == -1){
+               cout << "stack is empty" << endl;
+           }
+           return 0;
+        }
+    </code></pre>
+    </div>
+    <div class="output-box">
+      <h2>Output:-</h2>
+      <pre><code>
+        stack elements: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99
+        stack is full
+      </code></pre>
+    </div>
+  </div>
+  <div class="description-section">
+    <h2>Description</h2>
+    <p>
+      This algorithm creates a stack by traversing each element using a loop.
+      Each element is added to the stack, and the final stack is displayed.
+      Then, it checks if the stack is full or empty.
+    </p>
+    <div class="time-space">
+    <h2>Time and Space Complexity</h2>
+    <p>
+      Time Complexity: O(n)
+      <br>
+      Best Case: O(n)
+      <br>
+      Average Case: O(n)
+      <br>
+      Worst Case: O(n)
+      <br>
+      Space Complexity: O(1)
+    </p>
+  </div>
+  </div>
+</div>
+    <script src="script.js"></script>
+    <script src="../../../assets/js/main.js"></script>
+</body>
+</html>
